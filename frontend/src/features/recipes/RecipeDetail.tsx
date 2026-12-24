@@ -69,6 +69,7 @@ export function RecipeDetail({ recipe, onBack, onEdit, onDeleted }: Props) {
         </button>
       </Header>
 
+      <div className="min-[860px]:grid min-[860px]:grid-cols-2 min-[860px]:items-start min-[860px]:gap-x-3.5">
       <section className="mb-3.5 rounded-3xl border border-line bg-card p-4.5">
         <div className="mb-3 flex flex-wrap gap-2">
           {VIEWS.map(([key, label]) => (
@@ -120,6 +121,7 @@ export function RecipeDetail({ recipe, onBack, onEdit, onDeleted }: Props) {
           ))}
         </ul>
       </section>
+      </div>
 
       <div className="flex gap-2">
         <button className={SECONDARY} onClick={onEdit}>

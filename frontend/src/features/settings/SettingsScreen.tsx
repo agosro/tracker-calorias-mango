@@ -27,8 +27,9 @@ export function SettingsScreen({ theme, error, onChoose }: Props) {
       .catch(() => setNote('No pude leer tus objetivos.'))
   }, [])
   return (
-    <main className="mx-auto max-w-2xl px-4 py-4.5">
+    <main className="mx-auto max-w-2xl px-4 py-4.5 min-[860px]:max-w-[1040px]">
       <Header title="Ajustes" />
+      <div className="min-[860px]:grid min-[860px]:grid-cols-2 min-[860px]:items-start min-[860px]:gap-x-3.5">
       <section className="mb-3.5 rounded-3xl border border-line bg-card p-4.5">
         <h2 className="mb-3 font-bold">Objetivos diarios</h2>
         {goals && <GoalsForm goals={goals} onSaved={() => setNote('Objetivos guardados.')} />}
@@ -67,6 +68,7 @@ export function SettingsScreen({ theme, error, onChoose }: Props) {
           </p>
         )}
       </section>
+      </div>
       {signInRequired && (
         <button
           className="mt-3.5 rounded-full bg-soft px-4.5 py-2.5 font-bold text-primary"

@@ -46,14 +46,14 @@ export function FoodsScreen() {
   )
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-4.5">
+    <main className="mx-auto max-w-2xl px-4 py-4.5 min-[860px]:max-w-[1040px]">
       <Header title="Mis alimentos">
         <button className={HEADER_ACTION} onClick={() => setAdding(true)}>
           Agregar
         </button>
       </Header>
       <input
-        className={`${FIELD} mb-3`}
+        className={`${FIELD} mb-3 min-[860px]:max-w-md`}
         type="search"
         aria-label="Buscar alimento"
         placeholder="Buscar en mis alimentos"
@@ -82,7 +82,7 @@ export function FoodsScreen() {
             : 'No hay alimentos con ese filtro.'}
         </p>
       )}
-      <ul>
+      <ul className="min-[860px]:grid min-[860px]:grid-cols-2 min-[860px]:gap-x-3.5 min-[1340px]:grid-cols-3">
         {shown.map((food) => (
           <li
             key={food.id}

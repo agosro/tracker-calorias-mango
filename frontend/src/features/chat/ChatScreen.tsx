@@ -48,7 +48,7 @@ export function ChatScreen({ day, onToday, onAddByHand }: Props) {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-4 pt-4.5">
+    <main className="mx-auto max-w-2xl px-4 pt-4.5 min-[860px]:max-w-3xl">
       <Header title="Contale a Mango" subtitle={`Hoy, ${formatDay(toLocalDay(new Date()))}`} />
       <div className="flex flex-col gap-3" role="log">
         {!loading && !error && messages.length === 0 && sending === null && (
@@ -125,7 +125,7 @@ export function ChatScreen({ day, onToday, onAddByHand }: Props) {
         onSubmit={(event) => void submit(event)}
       >
         {day && (
-          <p className="mx-auto mb-2 flex max-w-160 items-center justify-between gap-2 rounded-2xl bg-soft px-4 py-2 text-[13px] font-semibold">
+          <p className="mx-auto mb-2 flex max-w-160 min-[860px]:max-w-184 items-center justify-between gap-2 rounded-2xl bg-soft px-4 py-2 text-[13px] font-semibold">
             Estás anotando en el {formatDay(day)}
             <button type="button" className="font-bold text-primary underline" onClick={onToday}>
               Volver a hoy
@@ -133,13 +133,13 @@ export function ChatScreen({ day, onToday, onAddByHand }: Props) {
           </p>
         )}
         {(recorder.status !== 'idle' || recorder.error) && (
-          <p className="mx-auto mb-2 max-w-160 text-[13px] font-semibold" role="status">
+          <p className="mx-auto mb-2 max-w-160 min-[860px]:max-w-184 text-[13px] font-semibold" role="status">
             {recorder.status === 'recording' && 'Te escucho… tocá el cuadrado para terminar.'}
             {recorder.status === 'writing' && 'Pasando a texto…'}
             {recorder.status === 'idle' && recorder.error}
           </p>
         )}
-        <div className="mx-auto flex max-w-160 items-end gap-2">
+        <div className="mx-auto flex max-w-160 min-[860px]:max-w-184 items-end gap-2">
           {/* Con menos de 16 px, el iPhone agranda la página al escribir */}
           {/* Crece con el texto: lo dictado se tiene que poder leer entero antes de enviarlo */}
           <textarea

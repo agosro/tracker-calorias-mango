@@ -81,7 +81,7 @@ export function CalendarScreen({ today, selected, onSelect, onBack }: Props) {
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-7 justify-items-center gap-y-1.5">
+        <div className="mt-3 grid grid-cols-7 justify-items-center gap-y-1.5 min-[860px]:gap-y-3">
           {WEEKDAYS.map((name) => (
             <span key={name} className="text-[12px] font-bold text-mute">
               {name}
@@ -97,7 +97,7 @@ export function CalendarScreen({ today, selected, onSelect, onBack }: Props) {
             return (
               <button
                 key={day}
-                className={`flex size-10 flex-col items-center justify-center rounded-full font-semibold disabled:opacity-35 ${
+                className={`flex size-10 flex-col items-center justify-center rounded-full font-semibold disabled:opacity-35 min-[860px]:size-13 ${
                   record?.complete ? 'bg-primary text-on-primary' : record ? 'bg-soft' : ''
                 } ${day === today ? 'border-2 border-primary' : ''}`}
                 aria-label={`${formatDay(day)}${note ?? ''}`}

@@ -27,11 +27,15 @@ export function NavBar({ current, onChange }: Props) {
       aria-label="Principal"
       className="fixed inset-x-0 bottom-0 z-10 grid h-(--nav-height) grid-cols-5 border-t border-line bg-card p-1.5 pb-[calc(6px+var(--nav-inset))] min-[860px]:top-0 min-[860px]:right-auto min-[860px]:flex min-[860px]:h-auto min-[860px]:w-(--nav-width) min-[860px]:flex-col min-[860px]:gap-1.5 min-[860px]:border-t-0 min-[860px]:border-r min-[860px]:p-4"
     >
+      <p className="hidden items-center gap-2.5 px-2 pt-1 pb-4 min-[860px]:flex">
+        <img src="/icon-64.png" alt="" className="size-9 rounded-xl" />
+        <span className="display-type text-[17px] font-extrabold">Tracker</span>
+      </p>
       {ITEMS.map(([screen, label, icon]) => (
         <button
           key={screen}
           className={`flex flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold min-[860px]:flex-row min-[860px]:justify-start min-[860px]:gap-3 min-[860px]:px-3.5 min-[860px]:py-3 min-[860px]:text-[15px] ${
-            current === screen ? 'bg-soft' : 'text-mute'
+            current === screen ? 'bg-soft' : 'text-mute min-[860px]:hover:bg-bg'
           }`}
           aria-current={current === screen ? 'page' : undefined}
           onClick={() => onChange(screen)}

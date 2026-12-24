@@ -59,7 +59,7 @@ export function DashboardScreen(props: Props) {
   }
 
   return (
-    <main className="mx-auto max-w-[1040px] px-4 py-4.5">
+    <main className="mx-auto max-w-[1040px] px-4 py-4.5 min-[1340px]:max-w-[1200px]">
       <Header
         title={isToday ? (name ? `Hola, ${name}` : 'Hola') : formatDay(date)}
         subtitle={
@@ -118,12 +118,15 @@ export function DashboardScreen(props: Props) {
 
       {day && (
         <div className="grid gap-4 min-[1080px]:grid-cols-[400px_1fr] min-[1080px]:items-start">
-          <div className="flex flex-col gap-3.5">
+          <div className="flex flex-col gap-3.5 min-[1080px]:sticky min-[1080px]:top-30">
             <EnergyCard day={day} isToday={isToday} onEditGoals={() => setEditingGoals(true)} />
             <MacroCards day={day} />
           </div>
-          <section className="flex flex-col gap-3.5" aria-label="Comidas del día">
-            <div className="flex items-center justify-between gap-2">
+          <section
+            className="flex flex-col gap-3.5 min-[1340px]:grid min-[1340px]:grid-cols-2 min-[1340px]:items-start"
+            aria-label="Comidas del día"
+          >
+            <div className="col-span-full flex items-center justify-between gap-2">
               <h2 className="display-type text-[22px] font-extrabold">
                 {isToday ? 'Comidas de hoy' : 'Comidas'}
               </h2>

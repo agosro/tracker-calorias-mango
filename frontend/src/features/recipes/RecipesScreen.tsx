@@ -42,7 +42,7 @@ export function RecipesScreen() {
   )
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-4.5">
+    <main className="mx-auto max-w-2xl px-4 py-4.5 min-[860px]:max-w-[1040px]">
       {open ? (
         <RecipeDetail
           key={open.id}
@@ -62,7 +62,7 @@ export function RecipesScreen() {
             </button>
           </Header>
           <input
-            className={`${FIELD} mb-3`}
+            className={`${FIELD} mb-3 min-[860px]:max-w-md`}
             type="search"
             aria-label="Buscar receta"
             placeholder="Buscar en mis recetas"
@@ -91,10 +91,11 @@ export function RecipesScreen() {
                 : 'No hay recetas con ese filtro.'}
             </p>
           )}
+          <div className="min-[860px]:grid min-[860px]:grid-cols-2 min-[860px]:gap-x-3.5 min-[1340px]:grid-cols-3">
           {shown.map((recipe) => (
             <button
               key={recipe.id}
-              className="mb-3 block w-full rounded-3xl border border-line bg-card p-4.5 text-left"
+              className="mb-3 block w-full rounded-3xl border border-line bg-card p-4.5 text-left min-[860px]:hover:border-primary"
               onClick={() => setOpenId(recipe.id)}
             >
               <span className="mb-1 flex justify-between gap-3">
@@ -105,6 +106,7 @@ export function RecipesScreen() {
               <Macros values={recipe.per_serving} />
             </button>
           ))}
+          </div>
         </>
       )}
       {editing && (
