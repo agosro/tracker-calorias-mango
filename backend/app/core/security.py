@@ -1,4 +1,4 @@
-"""Quién está pidiendo. Solo entra la cuenta permitida (AD-4)."""
+"""Quién está pidiendo. Solo entra la cuenta permitida (AD-4); en la demo, invitados."""
 
 import os
 from functools import lru_cache
@@ -28,6 +28,8 @@ def get_current_user_id(
     settings: Annotated[Settings, Depends(get_settings)],
     authorization: Annotated[str, Header()] = "",
 ) -> UUID:
+    if settings.demo:
+        return guest_id(authorization, settings.supabase_url)
     allowed = {e.strip().lower() for e in settings.allowed_emails.split(",") if e.strip()}
     if not allowed:
         # Publicada en internet, sin lista no entra nadie
@@ -39,6 +41,14 @@ def get_current_user_id(
     with_google = "google" in claims.get("app_metadata", {}).get("providers", [])
     with_oauth = any(step.get("method") == "oauth" for step in claims.get("amr", []))
     if not (with_google and with_oauth and claims.get("email", "").lower() in allowed):
+        raise AppError("not_allowed", NOT_ALLOWED, 403)
+    return UUID(claims["sub"])
+
+
+def guest_id(authorization: str, supabase_url: str) -> UUID:
+    """Solo invitados anónimos: en la demo no entra ninguna cuenta de verdad."""
+    claims = read_token(authorization.removeprefix("Bearer "), supabase_url)
+    if claims.get("is_anonymous") is not True:
         raise AppError("not_allowed", NOT_ALLOWED, 403)
     return UUID(claims["sub"])
 

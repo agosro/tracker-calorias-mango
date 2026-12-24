@@ -10,6 +10,8 @@ from app.core.database import warm_up
 from app.core.errors import AppError
 from app.core.security import get_current_user_id
 from app.modules.chat.router import router as chat_router
+from app.modules.demo.router import demo_limits
+from app.modules.demo.router import router as demo_router
 from app.modules.diary.router import router as diary_router
 from app.modules.foods.router import router as foods_router
 from app.modules.profile.router import router as profile_router
@@ -33,7 +35,9 @@ app = FastAPI(title="Tracker de calorías", lifespan=lifespan, openapi_url=None)
 # Todo pide ingreso salvo /health
 private = [Depends(get_current_user_id)]
 for router in (chat_router, profile_router, diary_router, foods_router, recipes_router):
-    app.include_router(router, prefix="/api", dependencies=private)
+    app.include_router(router, prefix="/api", dependencies=[*private, Depends(demo_limits)])
+# Sin topes: es donde el invitado todavía no tiene su visita
+app.include_router(demo_router, prefix="/api", dependencies=private)
 
 
 def error_response(status: int, code: str, message: str) -> JSONResponse:

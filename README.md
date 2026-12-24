@@ -19,6 +19,11 @@ Con datos de ejemplo.
 |---|
 | <img src="docs/capturas/7-tema-verde.png" alt="Tema verde" width="240"> |
 
+## Versión de demostración
+
+El mismo código con `DEMO=true` muestra un botón "Probar demo": se entra sin cuenta, con datos
+de ejemplo que se borran a las 24 horas y un tope de pedidos a la IA. Usa su propia base.
+
 ## Ilustraciones
 
 Mango, el gato de la app, y sus animaciones son de Agostina y **no se pueden reutilizar**.

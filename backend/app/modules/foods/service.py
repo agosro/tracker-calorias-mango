@@ -502,3 +502,8 @@ def total(items: Iterable) -> Nutrition:
 def rescale(values, grams: Decimal, new_grams: Decimal) -> Nutrition:
     """Los valores de un registro para otra cantidad, a partir de su copia (AD-10)."""
     return Nutrition(**{key: getattr(values, key) * new_grams / grams for key in NUTRIENTS})
+
+
+def delete_user_data(session: Session, user_id: UUID) -> None:
+    """No confirma: quien llama guarda todo junto."""
+    FoodRepository(session, user_id).delete_all()

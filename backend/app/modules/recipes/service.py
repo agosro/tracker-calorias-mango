@@ -140,3 +140,8 @@ def to_out(recipe: Recipe) -> RecipeOut:
 
 def exact(item: dict) -> dict:
     return {key: Decimal(str(item[key])) for key in foods.NUTRIENTS}
+
+
+def delete_user_data(session: Session, user_id: UUID) -> None:
+    """No confirma: quien llama guarda todo junto."""
+    RecipeRepository(session, user_id).delete_all()

@@ -9,6 +9,7 @@ from app.core.database import Base
 # Alembic necesita importar los modelos para detectar los cambios
 from app.modules.auth import models as auth_models  # noqa: F401
 from app.modules.chat import models as chat_models  # noqa: F401
+from app.modules.demo import models as demo_models  # noqa: F401
 from app.modules.diary import models as diary_models  # noqa: F401
 from app.modules.foods import models as foods_models  # noqa: F401
 from app.modules.profile import models as profile_models  # noqa: F401

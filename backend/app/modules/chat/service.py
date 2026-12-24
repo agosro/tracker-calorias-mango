@@ -769,3 +769,8 @@ def to_out(message: ChatMessage, entries: dict[UUID, diary.DiaryEntry]) -> Messa
         entries=[diary.EntryOut.model_validate(entry, from_attributes=True) for entry in own],
         total=foods.total(own).model_dump() if own else None,
     )
+
+
+def delete_user_data(session: Session, user_id: UUID) -> None:
+    """No confirma: quien llama guarda todo junto."""
+    ChatRepository(session, user_id).delete_all()

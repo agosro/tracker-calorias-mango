@@ -37,3 +37,9 @@ class ChatRepository:
         self._session.add(message)
         self._session.flush()
         return message
+
+    def delete_all(self) -> None:
+        query = select(ChatMessage).where(ChatMessage.user_id == self._user_id)
+        for row in self._session.scalars(query):
+            self._session.delete(row)
+        self._session.flush()

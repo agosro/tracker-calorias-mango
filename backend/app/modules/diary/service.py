@@ -176,3 +176,8 @@ def suggest_meal(at: time) -> MealKind:
     if at.hour < 20:
         return MealKind.MERIENDA
     return MealKind.DINNER
+
+
+def delete_user_data(session: Session, user_id: UUID) -> None:
+    """No confirma: quien llama guarda todo junto."""
+    DiaryRepository(session, user_id).delete_all()

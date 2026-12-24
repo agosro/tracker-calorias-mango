@@ -61,3 +61,11 @@ class DiaryRepository:
                 .where(DiaryEntry.user_id == self._user_id, DiaryEntry.id.in_(ids))
             )
         )
+
+    def delete_all(self) -> None:
+        # Primero los registros: apuntan a sus comidas
+        for model in (DiaryEntry, Meal):
+            query = select(model).where(model.user_id == self._user_id)
+            for row in self._session.scalars(query):
+                self._session.delete(row)
+            self._session.flush()

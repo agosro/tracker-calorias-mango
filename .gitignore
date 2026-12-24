@@ -14,3 +14,8 @@ _bmad-output/diseno-tracker-calorias/nutriai-rediseno-interactivo.html
 _bmad/
 _bmad-output/
 skills-lock.json
+
+# Cualquier archivo de claves, también el de la demo
+.env.*
+!.env.example
+.env-demo

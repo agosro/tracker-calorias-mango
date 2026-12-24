@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { signInRequired, signOut } from '../../shared/api/auth.ts'
+import { isDemo, signInRequired, signOut } from '../../shared/api/auth.ts'
 import type { Nutrition } from '../../shared/api/chat.ts'
 import { getGoals, type Theme } from '../../shared/api/profile.ts'
 import { GoalsForm } from '../../shared/components/GoalsForm.tsx'
@@ -72,7 +72,7 @@ export function SettingsScreen({ theme, error, onChoose }: Props) {
           className="mt-3.5 rounded-full bg-soft px-4.5 py-2.5 font-bold text-primary"
           onClick={() => void signOut()}
         >
-          Cerrar sesión
+          {isDemo ? 'Salir de la demo' : 'Cerrar sesión'}
         </button>
       )}
     </main>

@@ -20,3 +20,9 @@ class ProfileRepository:
         goals = {"goal_kcal": kcal, "goal_protein": protein}
         goals |= {"goal_carbs": carbs, "goal_fat": fat}
         self._session.merge(Profile(user_id=self._user_id, **goals))
+
+    def delete_all(self) -> None:
+        profile = self.get()
+        if profile:
+            self._session.delete(profile)
+            self._session.flush()

@@ -5,6 +5,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // DEMO=true publica la versión de demostración, igual que en el backend
+  define: { 'import.meta.env.VITE_DEMO': JSON.stringify(process.env.DEMO ?? '') },
   server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
   plugins: [
     react(),

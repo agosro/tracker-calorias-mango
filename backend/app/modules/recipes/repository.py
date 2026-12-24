@@ -28,3 +28,9 @@ class RecipeRepository:
 
     def delete(self, recipe: Recipe) -> None:
         self._session.delete(recipe)
+
+    def delete_all(self) -> None:
+        query = select(Recipe).where(Recipe.user_id == self._user_id)
+        for row in self._session.scalars(query):
+            self._session.delete(row)
+        self._session.flush()

@@ -8,6 +8,9 @@ const client = url && key ? createClient(url, key, { auth: { flowType: 'pkce' } 
 /** Sin las claves en frontend/.env no se pide ingresar. */
 export const signInRequired = client !== null
 
+/** La versión de demostración: se entra como invitado, sin cuenta. */
+export const isDemo = import.meta.env.VITE_DEMO === 'true'
+
 export async function accessToken(): Promise<string | null> {
   const { data } = (await client?.auth.getSession()) ?? { data: { session: null } }
   return data.session?.access_token ?? null
@@ -28,6 +31,11 @@ export async function signInWithGoogle(): Promise<boolean> {
     options: { redirectTo: window.location.origin },
   })
   return !result?.error
+}
+
+export async function signInAsGuest(): Promise<boolean> {
+  const result = await client?.auth.signInAnonymously()
+  return !!result && !result.error
 }
 
 export async function signOut() {

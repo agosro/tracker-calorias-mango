@@ -116,3 +116,9 @@ class FoodRepository:
     def add_food(self, food: Food) -> None:
         self._session.add(food)
         self._session.flush()
+
+    def delete_all(self) -> None:
+        query = select(FoodChoice).where(FoodChoice.user_id == self._user_id)
+        for row in self._session.scalars(query):
+            self._session.delete(row)
+        self._session.flush()

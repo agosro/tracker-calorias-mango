@@ -37,3 +37,8 @@ class ProfileService:
         self._repository.save_theme(preferences.theme)
         self._session.commit()
         return preferences
+
+
+def delete_user_data(session: Session, user_id: UUID) -> None:
+    """No confirma: quien llama guarda todo junto."""
+    ProfileRepository(session, user_id).delete_all()

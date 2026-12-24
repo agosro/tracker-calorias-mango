@@ -12,6 +12,10 @@ class Settings(BaseSettings):
     # Ingreso (AD-4). Los correos permitidos van separados por comas
     supabase_url: str = ""
     allowed_emails: str = ""
+    # La versión de demostración: entra cualquiera como invitado, con su propia base
+    demo: bool = False
+    demo_visitor_limit: int = 30
+    demo_daily_limit: int = 150
     llm_provider: str = "gemini"
     speech_provider: str = "gemini"
     llm_model: str = "gemini-3.1-flash-lite"
