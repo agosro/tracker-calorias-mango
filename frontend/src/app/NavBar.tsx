@@ -25,7 +25,7 @@ export function NavBar({ current, onChange }: Props) {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-0 bottom-0 z-10 grid h-(--nav-height) grid-cols-5 border-t border-line bg-card p-1.5 pb-[calc(6px+env(safe-area-inset-bottom))] min-[860px]:top-0 min-[860px]:right-auto min-[860px]:flex min-[860px]:h-auto min-[860px]:w-(--nav-width) min-[860px]:flex-col min-[860px]:gap-1.5 min-[860px]:border-t-0 min-[860px]:border-r min-[860px]:p-4"
+      className="fixed inset-x-0 bottom-0 z-10 grid h-(--nav-height) grid-cols-5 border-t border-line bg-card p-1.5 pb-[calc(6px+var(--nav-inset))] min-[860px]:top-0 min-[860px]:right-auto min-[860px]:flex min-[860px]:h-auto min-[860px]:w-(--nav-width) min-[860px]:flex-col min-[860px]:gap-1.5 min-[860px]:border-t-0 min-[860px]:border-r min-[860px]:p-4"
     >
       {ITEMS.map(([screen, label, icon]) => (
         <button

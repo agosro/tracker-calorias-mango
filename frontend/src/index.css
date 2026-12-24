@@ -28,7 +28,9 @@
   :root {
     color-scheme: light;
     /* Espacio que ocupa el menú: abajo en el celular, al costado desde 860 px */
-    --nav-height: calc(60px + env(safe-area-inset-bottom));
+    /* En iPhone alcanza con parte del margen de abajo para no pisar la barra de inicio */
+    --nav-inset: max(0px, env(safe-area-inset-bottom) - 16px);
+    --nav-height: calc(60px + var(--nav-inset));
     --nav-width: 0px;
   }
 
@@ -37,6 +39,12 @@
       --nav-height: 0px;
       --nav-width: 224px;
     }
+  }
+
+  /* Sin el rebote de iPhone al pasarse del principio o del final */
+  html,
+  body {
+    overscroll-behavior-y: none;
   }
 
   body {
