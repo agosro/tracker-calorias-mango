@@ -77,6 +77,10 @@ class FoundFood:
 BULK = re.compile(r"\b(cup|pint|quart|gallon|pie|package|bag|pound|lb)\b", re.IGNORECASE)
 
 
+# Medidas de cocina: valen solo si la porción elegida es esa misma medida
+KITCHEN = {"tablespoon": "tbsp", "teaspoon": "tsp", "cup": "cup"}
+
+
 # Envases que se cuentan enteros: valen lo que pesa el paquete
 CONTAINERS = {"packet", "package", "can", "pot"}
 
@@ -425,14 +429,40 @@ class ChatService:
                     not_found.append(number)
                     continue
                 food = self._foods.remember(item.name, states[number], item.search_term, data)
-            portion = pick.portion if pick else None
-            unit = foods.item_unit(food)
-            portion = 0 if has_one_weight(food) else portion
-            grams = grams_of(item, foods.portions_of(food), portion, unit)
-            found.append(FoundFood(item, states[number], food, grams))
+            found.append(measured(item, states[number], food, pick))
+        if not_found and not ingredients:
+            in_brands = self._find_in_brands(spoken, not_found)
+            found += in_brands.values()
+            not_found = [n for n in not_found if n not in in_brands]
         if not_found:
             found += self._estimate([spoken[n] for n in not_found])
         self._weigh(found)
+        return found
+
+    def _find_in_brands(self, spoken: list[SpokenFood], numbers: list[int]) -> dict:
+        """La IA no siempre reconoce una marca: antes de estimar, se busca como producto."""
+        unbranded = [n for n in numbers if not spoken[n].brand]
+        results = self._foods.search_brands([spoken[n].name for n in unbranded])
+        options = {n: found for n, found in zip(unbranded, results, strict=True) if found}
+        if not options:
+            return {}
+        state = foods.FoodState.NOT_APPLICABLE
+        requests = [
+            FoodRequest(
+                name=spoken[n].name, state=state, measure=measure(spoken[n]), options=options[n]
+            )
+            for n in options
+        ]
+        picks = interpretation.pick_foods(self._llm, requests)
+        found = {}
+        for position, number in enumerate(options):
+            data = picked_option(options[number], picks.get(position))
+            if data is None:
+                continue
+            item = spoken[number]
+            item.state = SpokenState.NOT_APPLICABLE
+            food = self._foods.remember(item.name, state, item.search_term, data)
+            found[number] = measured(item, state, food, picks.get(position))
         return found
 
     def _weigh(self, found: list[FoundFood]) -> None:
@@ -515,6 +545,18 @@ class ChatService:
         return self._foods.remember(name, state, term, data)
 
 
+def measured(
+    item: SpokenFood,
+    state: foods.FoodState,
+    food: foods.Food,
+    pick: interpretation.FoodPick | None,
+) -> FoundFood:
+    """El alimento con los gramos que comió, si se pueden saber."""
+    portion = 0 if has_one_weight(food) else (pick.portion if pick else None)
+    grams = grams_of(item, foods.portions_of(food), portion, foods.item_unit(food))
+    return FoundFood(item, state, food, grams)
+
+
 def is_estimate(food: foods.Food) -> bool:
     return food.source == foods.ESTIMATE
 
@@ -562,6 +604,14 @@ def is_wrong_bulk(label: str, measure: str | None) -> bool:
     return bulk[0].lower() not in (measure or "").lower()
 
 
+def is_another_measure(label: str, measure: str | None) -> bool:
+    """Una cucharada no pesa lo que una unidad ni lo que un paquete."""
+    for name, short in KITCHEN.items():
+        if name in (measure or ""):
+            return name not in label.lower() and short not in label.lower()
+    return False
+
+
 def grams_of(
     food: SpokenFood,
     portions: list[foods.Portion],
@@ -582,6 +632,8 @@ def grams_of(
             milliliters = quantity * 1000 if food.unit == Unit.LITER else quantity
             return milliliters * density if density else None
         case Unit.MEASURE if portion is not None and 0 <= portion < len(portions):
+            if is_another_measure(portions[portion].label, food.measure):
+                return None
             if not is_wrong_bulk(portions[portion].label, food.measure):
                 return quantity * portions[portion].grams
             # "7 frutillas" no son 7 tazas ni 7 tartas: vale el peso de una

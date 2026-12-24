@@ -4,6 +4,7 @@ import pytest
 from sqlalchemy import func, select
 
 from app.integrations.llm.base import LLMError
+from app.integrations.nutrition.base import FoodData, Portion
 from app.modules.diary.models import DiaryEntry, Meal
 
 LUNCH_TIME = "2026-12-24T13:00:00-03:00"
@@ -459,3 +460,38 @@ def test_another_message_skips_the_save_question(send, llm):
 
     llm.answers = [said(RICE, meal="dinner"), picks(0)]
     assert send("cené 100 g de arroz")["entries"]
+
+
+def product(name, kcal, **portions):
+    values = {"protein": 8, "carbs": 70, "fat": 6}
+    return FoodData(
+        source="off",
+        source_id=name,
+        description=name,
+        kcal=kcal,
+        portions=[Portion(label=k, grams=g) for k, g in portions.items()],
+        **values,
+    )
+
+
+def test_looks_up_an_unrecognized_brand_before_estimating(send, llm, brands):
+    brands.foods["salmas"] = [product("Salmas", 378, serving=18)]
+    salmas = spoken("paquete de salmas 40 g", "crackers", 40, "g", "not_applicable")
+    llm.answers = [said(salmas, meal="merienda"), picks(0)]
+
+    [entry] = send("merendé un paquete de salmas de 40 g")["entries"]
+
+    assert (entry["name"].lower(), entry["kcal"], entry["estimated"]) == ("salmas", 151.2, False)
+
+
+def test_a_spoon_is_not_a_whole_unit(send, llm):
+    dulce = spoken("dulce de leche", "dulce de leche", 1, "g", "not_applicable")
+    llm.answers = [said(dulce, meal="lunch"), estimate(grams_per_unit=None)]
+    send("comí 1 g de dulce de leche")
+    send("sí")
+    spoonful = {**dulce, "unit": "measure", "quantity": 0.5, "measure": "tablespoon"}
+    llm.answers = [said(spoonful, meal="dinner"), estimate(grams_per_unit=20)]
+
+    [entry] = send("cené media cucharada de dulce de leche")["entries"]
+
+    assert entry["grams"] == 10

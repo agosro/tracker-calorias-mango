@@ -1,6 +1,7 @@
 """Lo que se le pide a la IA y el formato en que tiene que responder."""
 
 import json
+import re
 from datetime import date
 from enum import StrEnum
 
@@ -123,6 +124,16 @@ def estimate_foods(llm: LLMProvider, requests: list[EstimateRequest]) -> dict[in
     return {e.request: e for e in answer.estimates if e.recognized}
 
 
+# "paquete de salmas 40 g" no está en ninguna base: se busca y se guarda como "salmas"
+CONTAINER = re.compile(r"^(un |una |1 )?(paquete|paquetito|sobre|pote|lata|bolsa)s? de ")
+WEIGHT = re.compile(r"( de)? \d+([.,]\d+)? ?(g|gr|grs|gramos|kg|ml|l)$")
+
+
+def keep_only_the_food(food: SpokenFood) -> None:
+    """El envase y el peso son parte de la cantidad, no del nombre."""
+    food.name = WEIGHT.sub("", CONTAINER.sub("", food.name)).strip() or food.name
+
+
 def only_recipes_have_parts(food: SpokenFood, recipes: list[str]) -> None:
     """La IA a veces marca "una banana" como banana entera: eso es una unidad, no una receta."""
     if food.unit == Unit.WHOLE and normalize(food.name) not in {normalize(r) for r in recipes}:
@@ -154,6 +165,7 @@ def interpret(
     said = normalize(" ".join([text, *filter(None, quotes)]))
     for food in meal.foods:
         discard_assumed_state(food, said)
+        keep_only_the_food(food)
         keep_brand_in_name(food)
         only_recipes_have_parts(food, recipes or [])
     return meal

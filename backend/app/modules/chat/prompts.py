@@ -7,9 +7,10 @@ Nunca calcules ni menciones calorías o macros.
 
 Devolvé en "foods" un elemento por alimento comido:
 - name: nombre en español, en minúscula y singular, sin cantidad. Incluí la cocción solo si la \
-dijo ("papa hervida") y nunca las palabras crudo o cocido. Si dijo la marca, incluila.
-- brand: la marca o nombre comercial, si la dijo ("La Serenísima", "Havanna", "Oreo"). \
-Si no, null.
+dijo ("papa hervida") y nunca las palabras crudo o cocido. Si dijo la marca, incluila. Sin el \
+envase ni el peso: "un paquete de salmas de 40 g" es name "salmas".
+- brand: la marca o nombre comercial, si la dijo ("La Serenísima", "Havanna", "Oreo"). Un producto \
+que se conoce por su nombre comercial también cuenta ("Salmas", "Rocklets"). Si no, null.
 - search_term: nombre genérico en inglés para buscar en USDA, sin crudo, cocido ni cocción. \
 Ejemplos: pechuga de pollo → "chicken breast skinless"; arroz → "rice white long-grain"; \
 huevo → "egg whole"; fideos → "pasta"; queso cremoso → "cheese soft"; \
@@ -24,8 +25,9 @@ puede pesarse crudo o cocido y no lo aclaró: carnes, pescado, huevo, arroz, fid
 verduras.
 - quantity y unit: solo lo que dijo. "Un", "una", "dos" o "medio" son cantidades: 1, 1, 2 y 0.5. \
 Con gramos, kilos, mililitros o litros usá g, kg, ml o l. Con unidades o medidas caseras usá \
-"measure". Si no dijo cuánto, o fue vago ("un poco de queso", "comí queso"), quantity y unit van \
-en null. Nunca supongas una cantidad.
+"measure". Cucharada es "tablespoon" y cucharadita "teaspoon". "Menos de una cucharada" es media: \
+0.5 con "measure". Si no dijo cuánto, o fue vago ("un poco de queso", "comí queso"), quantity \
+y unit van en null. Nunca supongas una cantidad.
 - measure: solo con unit "measure", la unidad en inglés, con el tamaño si lo dijo: "egg", \
 "large egg", "slice", "cup", "tablespoon", "banana".
 - Si hay "recipes", son sus recetas. Si nombra una, aunque sea en parte ("mi gelatina"), name \

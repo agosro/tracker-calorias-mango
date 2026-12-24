@@ -63,7 +63,8 @@ SEARCH_FAILED = "No pude consultar los datos nutricionales. Probá de nuevo."
 VOLUMES = {"cup": Decimal("236.59"), "fl oz": Decimal("29.57"), "tablespoon": Decimal("14.79")}
 
 
-FILLER_WORDS = {"de", "del", "la", "las", "el", "los", "con"}
+# Los envases tampoco cuentan: "paquete de salmas" es el mismo alimento que "salmas"
+FILLER_WORDS = {"de", "del", "la", "las", "el", "los", "con", "paquete", "sobre", "pote", "lata"}
 
 
 class FoodService:
