@@ -3,6 +3,8 @@
 PWA para registrar comidas hablándole o escribiéndole a una IA, con calorías, macros,
 recetas y alimentos propios. Backend en FastAPI y frontend en React con TypeScript.
 
+**[Probá la demo](https://tracker-calorias-mango-demo.vercel.app/)**: sin cuenta, con datos de ejemplo.
+
 ## Capturas
 
 Con datos de ejemplo.
