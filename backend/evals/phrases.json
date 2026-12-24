@@ -1,0 +1,22 @@
+[
+  {"text": "en el almuerzo comí 150 g de pechuga con 100 g de arroz", "meal": "lunch", "foods": [["pechuga", 150, "raw", 150, 190], ["arroz", 100, "raw", 340, 375]]},
+  {"text": "desayuné dos huevos revueltos y una tostada de pan blanco", "meal": "breakfast", "foods": [["huevo", [80, 130], "cooked", 120, 240], ["pan|tostada", [20, 45], "not_applicable", 55, 130]]},
+  {"text": "comí una banana", "meal": null, "foods": [["banana", [90, 140], null, 80, 135]]},
+  {"text": "cené 200 gramos de costeleta de carne", "meal": "dinner", "foods": [["costeleta", 200, "raw", 220, 600]]},
+  {"text": "merendé un yogur griego natural de 150 g con 40 g de avena", "meal": "merienda", "foods": [["yogur", 150, "not_applicable", 80, 210], ["avena", 40, null, 140, 165]]},
+  {"text": "almorcé 180 g de arroz cocido", "meal": "lunch", "foods": [["arroz", 180, "cooked", 210, 250]]},
+  {"text": "cené queso", "ask": "amount", "foods": [["queso", null, null, 0, 0]]},
+  {"text": "de snack comí 30 gramos de almendras", "meal": "snack", "foods": [["almendra", 30, null, 165, 200]]},
+  {"text": "tomé 200 ml de leche descremada en el desayuno", "meal": "breakfast", "foods": [["leche", [195, 215], "not_applicable", 60, 80]]},
+  {"text": "almorcé medio kilo de papas hervidas", "meal": "lunch", "foods": [["papa", 500, "cooked", 380, 470]]},
+  {"text": "cené 120 g de salmón a la plancha con 100 g de ensalada de lechuga y 50 g de tomate", "meal": "dinner", "foods": [["salm", 120, "cooked", 180, 280], ["lechuga", 100, null, 10, 25], ["tomate", 50, null, 7, 15]]},
+  {"text": "comí una cucharada de aceite de oliva en el almuerzo", "meal": "lunch", "foods": [["aceite", [12, 15], "not_applicable", 105, 135]]},
+  {"text": "desayuné café con leche y 3 galletitas de agua", "ask": "amount", "foods": [["café", null, null, 0, 0]]},
+  {"text": "en la cena comí 100 g de fideos y 50 g de queso rallado", "meal": "dinner", "foods": [["fideo", 100, "raw", 340, 380], ["queso", 50, "not_applicable", 170, 220]]},
+  {"text": "me comí una manzana mediana de snack", "meal": "snack", "foods": [["manzana", [130, 220], null, 65, 125]]},
+  {"text": "almorcé 250 g de carne picada cruda", "meal": "lunch", "foods": [["carne", 250, "raw", 280, 850]]},
+  {"text": "comí 80 g de atún en lata al natural con un huevo duro en el almuerzo", "meal": "lunch", "foods": [["at", 80, null, 65, 110], ["huevo", [40, 60], "cooked", 60, 95]]},
+  {"text": "cené 200 g de lentejas cocidas con una zanahoria", "meal": "dinner", "foods": [["lenteja", 200, "cooked", 210, 250], ["zanahoria", [45, 80], null, 18, 35]]},
+  {"text": "merendé una taza de té y 2 rebanadas de pan integral con 20 g de palta", "meal": "merienda", "foods": [["té", [200, 260], "not_applicable", 0, 10], ["pan", [50, 90], "not_applicable", 120, 230], ["palta", 20, null, 28, 40]]},
+  {"text": "comí 100 g de bife de chorizo a la noche, en la cena, con 150 g de puré de calabaza", "meal": "dinner", "foods": [["bife( de chorizo)?$", 100, "raw", 110, 300], ["calabaza|pur", 150, "cooked", 25, 130]]}
+]

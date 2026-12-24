@@ -1,0 +1,219 @@
+# Reglas de arquitectura. Ver AD-1, AD-3 y AD-14 en _bmad-output/arch-spine-tracker-calorias
+[importlinter]
+root_package = app
+include_external_packages = True
+
+[importlinter:contract:modulos]
+name = Orden entre modulos
+type = layers
+layers =
+    app.modules.chat
+    app.modules.diary
+    app.modules.recipes
+    app.modules.foods | app.modules.profile | app.modules.auth
+
+[importlinter:contract:base]
+name = core e integrations no conocen los modulos
+type = forbidden
+source_modules =
+    app.core
+    app.integrations
+forbidden_modules =
+    app.modules
+
+[importlinter:contract:sdk]
+name = Los SDK de proveedores solo se usan en integrations
+type = forbidden
+source_modules =
+    app.modules
+    app.core
+allow_indirect_imports = True
+forbidden_modules =
+    google
+    openai
+
+[importlinter:contract:externo_auth]
+name = auth usa a otros modulos solo por su service
+type = forbidden
+allow_indirect_imports = True
+source_modules =
+    app.modules.auth
+forbidden_modules =
+    app.modules.profile.repository
+    app.modules.profile.models
+    app.modules.profile.router
+    app.modules.foods.repository
+    app.modules.foods.models
+    app.modules.foods.router
+    app.modules.recipes.repository
+    app.modules.recipes.models
+    app.modules.recipes.router
+    app.modules.diary.repository
+    app.modules.diary.models
+    app.modules.diary.router
+    app.modules.chat.repository
+    app.modules.chat.models
+    app.modules.chat.router
+
+[importlinter:contract:capas_auth]
+name = auth: router, service, repository
+type = layers
+layers =
+    app.modules.auth.router
+    app.modules.auth.service
+    app.modules.auth.repository
+
+[importlinter:contract:externo_profile]
+name = profile usa a otros modulos solo por su service
+type = forbidden
+allow_indirect_imports = True
+source_modules =
+    app.modules.profile
+forbidden_modules =
+    app.modules.auth.repository
+    app.modules.auth.models
+    app.modules.auth.router
+    app.modules.foods.repository
+    app.modules.foods.models
+    app.modules.foods.router
+    app.modules.recipes.repository
+    app.modules.recipes.models
+    app.modules.recipes.router
+    app.modules.diary.repository
+    app.modules.diary.models
+    app.modules.diary.router
+    app.modules.chat.repository
+    app.modules.chat.models
+    app.modules.chat.router
+
+[importlinter:contract:capas_profile]
+name = profile: router, service, repository
+type = layers
+layers =
+    app.modules.profile.router
+    app.modules.profile.service
+    app.modules.profile.repository
+
+[importlinter:contract:externo_foods]
+name = foods usa a otros modulos solo por su service
+type = forbidden
+allow_indirect_imports = True
+source_modules =
+    app.modules.foods
+forbidden_modules =
+    app.modules.auth.repository
+    app.modules.auth.models
+    app.modules.auth.router
+    app.modules.profile.repository
+    app.modules.profile.models
+    app.modules.profile.router
+    app.modules.recipes.repository
+    app.modules.recipes.models
+    app.modules.recipes.router
+    app.modules.diary.repository
+    app.modules.diary.models
+    app.modules.diary.router
+    app.modules.chat.repository
+    app.modules.chat.models
+    app.modules.chat.router
+
+[importlinter:contract:capas_foods]
+name = foods: router, service, repository
+type = layers
+layers =
+    app.modules.foods.router
+    app.modules.foods.service
+    app.modules.foods.repository
+
+[importlinter:contract:externo_recipes]
+name = recipes usa a otros modulos solo por su service
+type = forbidden
+allow_indirect_imports = True
+source_modules =
+    app.modules.recipes
+forbidden_modules =
+    app.modules.auth.repository
+    app.modules.auth.models
+    app.modules.auth.router
+    app.modules.profile.repository
+    app.modules.profile.models
+    app.modules.profile.router
+    app.modules.foods.repository
+    app.modules.foods.models
+    app.modules.foods.router
+    app.modules.diary.repository
+    app.modules.diary.models
+    app.modules.diary.router
+    app.modules.chat.repository
+    app.modules.chat.models
+    app.modules.chat.router
+
+[importlinter:contract:capas_recipes]
+name = recipes: router, service, repository
+type = layers
+layers =
+    app.modules.recipes.router
+    app.modules.recipes.service
+    app.modules.recipes.repository
+
+[importlinter:contract:externo_diary]
+name = diary usa a otros modulos solo por su service
+type = forbidden
+allow_indirect_imports = True
+source_modules =
+    app.modules.diary
+forbidden_modules =
+    app.modules.auth.repository
+    app.modules.auth.models
+    app.modules.auth.router
+    app.modules.profile.repository
+    app.modules.profile.models
+    app.modules.profile.router
+    app.modules.foods.repository
+    app.modules.foods.models
+    app.modules.foods.router
+    app.modules.recipes.repository
+    app.modules.recipes.models
+    app.modules.recipes.router
+    app.modules.chat.repository
+    app.modules.chat.models
+    app.modules.chat.router
+
+[importlinter:contract:capas_diary]
+name = diary: router, service, repository
+type = layers
+layers =
+    app.modules.diary.router
+    app.modules.diary.service
+    app.modules.diary.repository
+
+[importlinter:contract:externo_chat]
+name = chat usa a otros modulos solo por su service
+type = forbidden
+allow_indirect_imports = True
+source_modules =
+    app.modules.chat
+forbidden_modules =
+    app.modules.auth.repository
+    app.modules.auth.models
+    app.modules.auth.router
+    app.modules.profile.repository
+    app.modules.profile.models
+    app.modules.profile.router
+    app.modules.foods.repository
+    app.modules.foods.models
+    app.modules.foods.router
+    app.modules.recipes.repository
+    app.modules.recipes.models
+    app.modules.recipes.router
+    app.modules.diary.repository
+    app.modules.diary.models
+    app.modules.diary.router
+
+[importlinter:contract:capas_chat]
+name = chat: router, service, repository
+type = layers
+layers =
+    app.modules.chat.router
+    app.modules.chat.service
+    app.modules.chat.repository

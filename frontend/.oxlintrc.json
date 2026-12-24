@@ -1,0 +1,426 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "typescript/no-explicit-any": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/features/auth/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../dashboard",
+                  "../dashboard/**",
+                  "../../dashboard",
+                  "../../dashboard/**",
+                  "**/features/dashboard",
+                  "**/features/dashboard/**",
+                  "../diary",
+                  "../diary/**",
+                  "../../diary",
+                  "../../diary/**",
+                  "**/features/diary",
+                  "**/features/diary/**",
+                  "../chat",
+                  "../chat/**",
+                  "../../chat",
+                  "../../chat/**",
+                  "**/features/chat",
+                  "**/features/chat/**",
+                  "../recipes",
+                  "../recipes/**",
+                  "../../recipes",
+                  "../../recipes/**",
+                  "**/features/recipes",
+                  "**/features/recipes/**",
+                  "../foods",
+                  "../foods/**",
+                  "../../foods",
+                  "../../foods/**",
+                  "**/features/foods",
+                  "**/features/foods/**",
+                  "../settings",
+                  "../settings/**",
+                  "../../settings",
+                  "../../settings/**",
+                  "**/features/settings",
+                  "**/features/settings/**"
+                ],
+                "message": "Una feature no importa de otra. Lo compartido va en src/shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/dashboard/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../auth",
+                  "../auth/**",
+                  "../../auth",
+                  "../../auth/**",
+                  "**/features/auth",
+                  "**/features/auth/**",
+                  "../diary",
+                  "../diary/**",
+                  "../../diary",
+                  "../../diary/**",
+                  "**/features/diary",
+                  "**/features/diary/**",
+                  "../chat",
+                  "../chat/**",
+                  "../../chat",
+                  "../../chat/**",
+                  "**/features/chat",
+                  "**/features/chat/**",
+                  "../recipes",
+                  "../recipes/**",
+                  "../../recipes",
+                  "../../recipes/**",
+                  "**/features/recipes",
+                  "**/features/recipes/**",
+                  "../foods",
+                  "../foods/**",
+                  "../../foods",
+                  "../../foods/**",
+                  "**/features/foods",
+                  "**/features/foods/**",
+                  "../settings",
+                  "../settings/**",
+                  "../../settings",
+                  "../../settings/**",
+                  "**/features/settings",
+                  "**/features/settings/**"
+                ],
+                "message": "Una feature no importa de otra. Lo compartido va en src/shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/diary/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../auth",
+                  "../auth/**",
+                  "../../auth",
+                  "../../auth/**",
+                  "**/features/auth",
+                  "**/features/auth/**",
+                  "../dashboard",
+                  "../dashboard/**",
+                  "../../dashboard",
+                  "../../dashboard/**",
+                  "**/features/dashboard",
+                  "**/features/dashboard/**",
+                  "../chat",
+                  "../chat/**",
+                  "../../chat",
+                  "../../chat/**",
+                  "**/features/chat",
+                  "**/features/chat/**",
+                  "../recipes",
+                  "../recipes/**",
+                  "../../recipes",
+                  "../../recipes/**",
+                  "**/features/recipes",
+                  "**/features/recipes/**",
+                  "../foods",
+                  "../foods/**",
+                  "../../foods",
+                  "../../foods/**",
+                  "**/features/foods",
+                  "**/features/foods/**",
+                  "../settings",
+                  "../settings/**",
+                  "../../settings",
+                  "../../settings/**",
+                  "**/features/settings",
+                  "**/features/settings/**"
+                ],
+                "message": "Una feature no importa de otra. Lo compartido va en src/shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/chat/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../auth",
+                  "../auth/**",
+                  "../../auth",
+                  "../../auth/**",
+                  "**/features/auth",
+                  "**/features/auth/**",
+                  "../dashboard",
+                  "../dashboard/**",
+                  "../../dashboard",
+                  "../../dashboard/**",
+                  "**/features/dashboard",
+                  "**/features/dashboard/**",
+                  "../diary",
+                  "../diary/**",
+                  "../../diary",
+                  "../../diary/**",
+                  "**/features/diary",
+                  "**/features/diary/**",
+                  "../recipes",
+                  "../recipes/**",
+                  "../../recipes",
+                  "../../recipes/**",
+                  "**/features/recipes",
+                  "**/features/recipes/**",
+                  "../foods",
+                  "../foods/**",
+                  "../../foods",
+                  "../../foods/**",
+                  "**/features/foods",
+                  "**/features/foods/**",
+                  "../settings",
+                  "../settings/**",
+                  "../../settings",
+                  "../../settings/**",
+                  "**/features/settings",
+                  "**/features/settings/**"
+                ],
+                "message": "Una feature no importa de otra. Lo compartido va en src/shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/recipes/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../auth",
+                  "../auth/**",
+                  "../../auth",
+                  "../../auth/**",
+                  "**/features/auth",
+                  "**/features/auth/**",
+                  "../dashboard",
+                  "../dashboard/**",
+                  "../../dashboard",
+                  "../../dashboard/**",
+                  "**/features/dashboard",
+                  "**/features/dashboard/**",
+                  "../diary",
+                  "../diary/**",
+                  "../../diary",
+                  "../../diary/**",
+                  "**/features/diary",
+                  "**/features/diary/**",
+                  "../chat",
+                  "../chat/**",
+                  "../../chat",
+                  "../../chat/**",
+                  "**/features/chat",
+                  "**/features/chat/**",
+                  "../foods",
+                  "../foods/**",
+                  "../../foods",
+                  "../../foods/**",
+                  "**/features/foods",
+                  "**/features/foods/**",
+                  "../settings",
+                  "../settings/**",
+                  "../../settings",
+                  "../../settings/**",
+                  "**/features/settings",
+                  "**/features/settings/**"
+                ],
+                "message": "Una feature no importa de otra. Lo compartido va en src/shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/foods/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../auth",
+                  "../auth/**",
+                  "../../auth",
+                  "../../auth/**",
+                  "**/features/auth",
+                  "**/features/auth/**",
+                  "../dashboard",
+                  "../dashboard/**",
+                  "../../dashboard",
+                  "../../dashboard/**",
+                  "**/features/dashboard",
+                  "**/features/dashboard/**",
+                  "../diary",
+                  "../diary/**",
+                  "../../diary",
+                  "../../diary/**",
+                  "**/features/diary",
+                  "**/features/diary/**",
+                  "../chat",
+                  "../chat/**",
+                  "../../chat",
+                  "../../chat/**",
+                  "**/features/chat",
+                  "**/features/chat/**",
+                  "../recipes",
+                  "../recipes/**",
+                  "../../recipes",
+                  "../../recipes/**",
+                  "**/features/recipes",
+                  "**/features/recipes/**",
+                  "../settings",
+                  "../settings/**",
+                  "../../settings",
+                  "../../settings/**",
+                  "**/features/settings",
+                  "**/features/settings/**"
+                ],
+                "message": "Una feature no importa de otra. Lo compartido va en src/shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/features/settings/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "../auth",
+                  "../auth/**",
+                  "../../auth",
+                  "../../auth/**",
+                  "**/features/auth",
+                  "**/features/auth/**",
+                  "../dashboard",
+                  "../dashboard/**",
+                  "../../dashboard",
+                  "../../dashboard/**",
+                  "**/features/dashboard",
+                  "**/features/dashboard/**",
+                  "../diary",
+                  "../diary/**",
+                  "../../diary",
+                  "../../diary/**",
+                  "**/features/diary",
+                  "**/features/diary/**",
+                  "../chat",
+                  "../chat/**",
+                  "../../chat",
+                  "../../chat/**",
+                  "**/features/chat",
+                  "**/features/chat/**",
+                  "../recipes",
+                  "../recipes/**",
+                  "../../recipes",
+                  "../../recipes/**",
+                  "**/features/recipes",
+                  "**/features/recipes/**",
+                  "../foods",
+                  "../foods/**",
+                  "../../foods",
+                  "../../foods/**",
+                  "**/features/foods",
+                  "**/features/foods/**"
+                ],
+                "message": "Una feature no importa de otra. Lo compartido va en src/shared."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/shared/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/features/**",
+                  "**/app/**"
+                ],
+                "message": "shared no depende de features ni de app."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

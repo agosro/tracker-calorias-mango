@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+node_modules/
+dist/
+.env
+.import_linter_cache/
+
+# Ilustraciones de Mango: no se publican (ver frontend/scripts/art.mjs)
+frontend/src/shared/assets/mango/
+frontend/public/*.png
+_bmad-output/diseno-tracker-calorias/nutriai-rediseno-interactivo.html
+
+# BMAD: herramientas y documentos de trabajo, solo en la PC
+_bmad/
+_bmad-output/
+skills-lock.json

@@ -1,0 +1,130 @@
+/* Colores y fuentes de toda la app. Para cambiar un color, alcanza con editar este archivo.
+   En los componentes se usan por su nombre: bg-primary, text-mute, border-line. */
+
+/* Tema Crema, el que viene elegido */
+:root,
+[data-theme='cream'] {
+  --bg: #fefcee; /* fondo de la app */
+  --card: #fff; /* tarjetas y caja de texto */
+  --ink: #33220f; /* texto principal */
+  --mute: #735f45; /* texto secundario */
+  --line: #efe5bd; /* bordes y separadores */
+  --bubble: #ffd8a8; /* burbuja de tus mensajes */
+  --on-bubble: #33220f; /* texto de tus mensajes */
+  --primary: #94480f; /* botones */
+  --on-primary: #fff; /* texto sobre los botones */
+  --soft: #f9e7ac; /* etiquetas y sección elegida */
+  --focus: #bd8650; /* borde de la caja donde escribís y de lo seleccionado */
+  --meal-breakfast: #d9a21b; /* color del desayuno en el anillo */
+  --meal-lunch: #d96a0b; /* color del almuerzo en el anillo */
+  --meal-merienda: #a8325c; /* color de la merienda en el anillo */
+  --meal-dinner: #166b74; /* color de la cena en el anillo */
+  --meal-snack: #6b8f3a; /* color del snack en el anillo */
+  --protein: #a8325c; /* proteínas */
+  --carbs: #855700; /* carbohidratos */
+  --fat: #166b74; /* grasas */
+  --hero: #4a2f14; /* tarjeta grande de Inicio */
+  --hero-ink: #fdf6e3; /* texto de la tarjeta grande */
+  --hero-mute: #dcc9a4; /* texto secundario de la tarjeta grande */
+  --mango: #f28c38; /* botón Anotar */
+  --on-mango: #3a1d05; /* texto del botón Anotar */
+  --say: #fff; /* globo de Mango en Inicio */
+  --on-say: #33220f; /* texto del globo */
+}
+
+/* Tema Verde */
+[data-theme='green'] {
+  --bg: #eef3ea; /* fondo de la app */
+  --card: #fff; /* tarjetas y caja de texto */
+  --ink: #14261c; /* texto principal */
+  --mute: #55675b; /* texto secundario */
+  --line: #d9e2d6; /* bordes y separadores */
+  --bubble: #1f5a3d; /* burbuja de tus mensajes */
+  --on-bubble: #fff; /* texto de tus mensajes */
+  --primary: #1f5a3d; /* botones */
+  --on-primary: #fff; /* texto sobre los botones */
+  --soft: #dfeedd; /* etiquetas y sección elegida */
+  --focus: #4d8a68; /* borde de la caja donde escribís y de lo seleccionado */
+  --meal-breakfast: #e0a526; /* color del desayuno en el anillo */
+  --meal-lunch: #2f8f5b; /* color del almuerzo en el anillo */
+  --meal-merienda: #b23a68; /* color de la merienda en el anillo */
+  --meal-dinner: #197a80; /* color de la cena en el anillo */
+  --meal-snack: #f28c38; /* color del snack en el anillo */
+  --protein: #b23a68; /* proteínas */
+  --carbs: #a96f00; /* carbohidratos */
+  --fat: #197a80; /* grasas */
+  --hero: #1f4d36;
+  --hero-ink: #f4f9ef;
+  --hero-mute: #bcd5c2;
+}
+
+/* Tema Oscuro */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #17130f; /* fondo de la app */
+  --card: #231d17; /* tarjetas y caja de texto */
+  --ink: #f6ecdf; /* texto principal */
+  --mute: #c0ad97; /* texto secundario */
+  --line: #3b3127; /* bordes y separadores */
+  --bubble: #6b4322; /* burbuja de tus mensajes */
+  --on-bubble: #fff3e4; /* texto de tus mensajes */
+  --primary: #f0a860; /* botones */
+  --on-primary: #2a1803; /* texto sobre los botones */
+  --soft: #3d3020; /* etiquetas y sección elegida */
+  --focus: #b9844f; /* borde de la caja donde escribís y de lo seleccionado */
+  --meal-breakfast: #e8b93c; /* color del desayuno en el anillo */
+  --meal-lunch: #f08432; /* color del almuerzo en el anillo */
+  --meal-merienda: #e06a95; /* color de la merienda en el anillo */
+  --meal-dinner: #4fb3bd; /* color de la cena en el anillo */
+  --meal-snack: #9cc264; /* color del snack en el anillo */
+  --protein: #ee8bb0; /* proteínas */
+  --carbs: #e8b93c; /* carbohidratos */
+  --fat: #6fc7d0; /* grasas */
+  --hero: #3a2a1a;
+  --hero-ink: #f6ecdf;
+  --hero-mute: #cdb99c;
+}
+
+/* Sobre la tarjeta oscura, las comidas usan los colores claros del diseño */
+.on-hero {
+  --meal-breakfast: #ffd166;
+  --meal-lunch: #f28c38;
+  --meal-merienda: #f4a6c0;
+  --meal-dinner: #9db8ff;
+  --meal-snack: #a9d177;
+}
+
+@theme inline {
+  /* Sin la paleta de Tailwind: solo existen estos colores */
+  --color-*: initial;
+
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-bubble: var(--bubble);
+  --color-on-bubble: var(--on-bubble);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-soft: var(--soft);
+  --color-focus: var(--focus);
+  --color-breakfast: var(--meal-breakfast);
+  --color-lunch: var(--meal-lunch);
+  --color-merienda: var(--meal-merienda);
+  --color-dinner: var(--meal-dinner);
+  --color-snack: var(--meal-snack);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fat: var(--fat);
+  --color-hero: var(--hero);
+  --color-hero-ink: var(--hero-ink);
+  --color-hero-mute: var(--hero-mute);
+  --color-mango: var(--mango);
+  --color-on-mango: var(--on-mango);
+  --color-say: var(--say);
+  --color-on-say: var(--on-say);
+
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif;
+}
