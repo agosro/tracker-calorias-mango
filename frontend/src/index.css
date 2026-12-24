@@ -67,3 +67,13 @@
     outline-offset: 2px;
   }
 }
+
+/* iPhone agranda la pantalla al tocar un campo con letra de menos de 16px y no vuelve sola.
+   Va fuera de las capas para ganarle a las clases de cada campo */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
